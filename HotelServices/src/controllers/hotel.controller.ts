@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from "express";
-import { createHotelService, getHotelByIdService } from "../services/hotel.services";
+import { createHotelService, deleteHotelService, getAllHotelsService, getHotelByIdService } from "../services/hotel.services";
 import { StatusCodes } from "http-status-codes";
+import { getAllHotels } from "../repositories/hotel.repository";
+import { success } from "zod";
 
 export async function createHotelHandler(req: Request, res: Response, next: NextFunction) {
     // 1. Call the service layer
@@ -28,7 +30,31 @@ export async function getHotelByIdHandler(req: Request, res: Response, next: Nex
         data: hotelResponse,
         success: true,
     })
+   
+}
 
 
+export async function getAllHotelsHandler(req : Request , res : Response , next : NextFunction) {
+
+    const hotelResponse = await getAllHotelsService();
+
+    res.status(StatusCodes.OK).json({
+        message : "Hotel found successfully",
+        data : hotelResponse,
+        success : true
+    })
     
+}
+
+
+export async function  deleteHotelHandler(req : Request , res : Response , next : NextFunction) {
+    
+    const hotelResponse = await deleteHotelService(Number(req.params.id));
+
+
+    res.status(StatusCodes.OK).json({
+        message: "Hotel deleted successfully",
+        data: hotelResponse,
+        success: true,
+    })
 }

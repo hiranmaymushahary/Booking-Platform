@@ -8,6 +8,9 @@ const sequelize = new Sequelize({
   password: dbConfig.DB_PASSWORD,
   database: dbConfig.DB_NAME,
   logging: false,
+  dialectOptions: {
+    allowPublicKeyRetrieval: true,
+  },
 });
 
 export default sequelize;
